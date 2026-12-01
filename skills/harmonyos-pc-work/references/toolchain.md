@@ -27,7 +27,7 @@ setsid nohup ~/.harmonybrew/bin/brew install git > ~/tmp/brew-git.log 2>&1 &
 ```sh
 brew install git
 git --version                      # git version 2.56.1
-gh auth status                     # 已登录 KoalaHao
+gh auth status                     # 应显示已登录的账号
 gh auth setup-git                  # 让 git 走 gh 的凭据，https clone 才不要求输入密码
 git clone https://github.com/<owner>/<repo>.git
 ```
@@ -111,7 +111,7 @@ chmod 755 ~/usr/local/bin/<name>
 
 ## 路径与权限
 
-- 家目录 `/storage/Users/currentUser`：可读可写可执行，工作区默认根是 `~/Projects`。
+- 家目录 `$HOME`（realpath 形如 `/storage/Users/<当前用户>`）：可读可写可执行，工作区默认根是 `~/Projects`。
 - `/tmp`：可写，但分区是 `nosuid` —— 脚本能跑，**ELF 一律 `Operation not permitted`**。
 - `/data/local/tmp`、`/`、`/data` 的大部分：只读或拒绝访问，不要往那里放东西。
 - 工具写出来的文件权限常是 `640`；需要执行就补 `chmod 755`。

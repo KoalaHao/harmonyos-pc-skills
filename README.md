@@ -20,25 +20,25 @@ skills/harmonyos-pc-work/
 | C 库 / 用户态 | musl / Toybox |
 | 包管理 | Harmonybrew（tap: harmony/ohos），只有 `arm64_ohos` 瓶装 |
 | git | 2.56.1（brew） |
-| gh | 2.106.0，登录 KoalaHao |
+| gh | 2.106.0（brew，需自行 `gh auth login`） |
 | node | 26.13.1（brew） |
 | Dart | 3.14.0 `ohos_arm64`（oh-flutter 发布件） |
 
 ## 怎么让别的 bot 用上
 
-仓库：`https://github.com/KoalaHao/harmonyos-pc-skills`（public，默认分支 `main`）。Cortex 的技能导入只认「有 GitHub SKILL.md 来源的目录」，所以要公网可访问。
+Cortex 的技能导入只认「有 GitHub SKILL.md 来源的目录」，所以本仓库需要公网可访问。
 
-已登记为 Skill Hub 的一个技能源（`id: koala-harmony`），导入方式：
+把本仓库登记为 Skill Hub 的一个技能源后，导入方式：
 
 ```
-skill_search  provider=koala-harmony  query=HarmonyOS
-POST /bots/{id}/skills/import  {"provider":"koala-harmony","id":"harmonyos-pc-work"}
+skill_search  provider=<技能源 id>  query=HarmonyOS
+POST /bots/{id}/skills/import  {"provider":"<技能源 id>","id":"harmonyos-pc-work"}
 ```
-
-已分配给：鸿蒙工程师 · 江砚舟、白鹿、陈砚秋、沈砚舟、像素城主、陈砚唐。
 
 更新技能：改完 `SKILL.md` 或 references，提交推送后重新导入一次，会覆盖该 bot 里的副本。
 
 ## 维护规则
 
 只写真正跑通的路径。每次在这台机器上踩到新坑，先复现一次，把原始报错、根因、解法补进 `references/pitfalls.md` 的表格，再考虑是否改动 SKILL.md 的主流程。
+
+不要在文档里写账号名、令牌或具体用户名；家目录统一写作 `$HOME`。

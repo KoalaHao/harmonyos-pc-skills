@@ -37,7 +37,7 @@ ls -la ~/.harmonybrew/bin | head
 | 需要 | 状态 | 做法 |
 | --- | --- | --- |
 | git | 需安装 | `brew install git`（musl 版，含依赖 curl/openssl） |
-| gh | 已装 | `~/.harmonybrew/bin/gh`，登录 `KoalaHao`；`gh auth setup-git` 后可直接 https clone |
+| gh | 已装 | `~/.harmonybrew/bin/gh`，事先用 `gh auth login` 登录；`gh auth setup-git` 后可直接 https clone |
 | node / npm | 需安装 | `brew install node`（`arm64_ohos` 瓶装，v26 实测可用） |
 | Dart | brew 里没有 | 用 oh-flutter 的 musl 版 Dart，见 `references/toolchain.md` |
 | python / perl | 没有 | 用 node 或 Dart 写脚本，别指望 `python3` |
