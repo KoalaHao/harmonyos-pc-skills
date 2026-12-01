@@ -5,7 +5,7 @@
 ## 内容
 
 ```
-skills/harmonyos-pc-work/
+skills/harmonyos-pc/
 ├── SKILL.md                    # 三条铁律、环境探测、现状表、长任务、验收要求
 └── references/
     ├── toolchain.md            # Harmonybrew / git / gh / node / Dart 实测安装步骤
@@ -32,7 +32,7 @@ Cortex 的技能导入只认「有 GitHub SKILL.md 来源的目录」，所以�
 
 ```
 skill_search  provider=<技能源 id>  query=HarmonyOS
-POST /bots/{id}/skills/import  {"provider":"<技能源 id>","id":"harmonyos-pc-work"}
+POST /bots/{id}/skills/import  {"provider":"<技能源 id>","id":"harmonyos-pc"}
 ```
 
 更新技能：改完 `SKILL.md` 或 references，提交推送后重新导入一次，会覆盖该 bot 里的副本。

@@ -1,5 +1,5 @@
 ---
-name: harmonyos-pc-work
+name: harmonyos-pc
 description: 在鸿蒙电脑（HarmonyOS PC / 2in1，HongMeng Kernel + musl + Toybox 用户态）上干活时使用。用来判清哪些命令能跑、装工具链（git、gh、node、Dart）、绕开 glibc 可执行文件、文件权限与 /tmp 不能执行程序、后台长任务与端口验收这些坑。触发场景：在鸿蒙 PC 上 clone / 构建 / 起本地服务 / 排查 "Permission denied"、"failed to map segment"、"Operation not permitted"、"core dumped"。
 ---
 
