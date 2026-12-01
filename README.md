@@ -26,13 +26,18 @@ skills/harmonyos-pc-work/
 
 ## 怎么让别的 bot 用上
 
-技能的导入入口是「有 GitHub SKILL.md 来源的目录」，所以先把本目录推上 GitHub，再由 owner 在界面里导入并分配给 bot。
+仓库：`https://github.com/KoalaHao/harmonyos-pc-skills`（public，默认分支 `main`）。Cortex 的技能导入只认「有 GitHub SKILL.md 来源的目录」，所以要公网可访问。
 
-```sh
-cd ~/Projects/harmonyos-pc-skills
-git init && git add -A && git commit -m "harmonyos pc work skill"
-gh repo create harmonyos-pc-skills --private --source=. --push
+已登记为 Skill Hub 的一个技能源（`id: koala-harmony`），导入方式：
+
 ```
+skill_search  provider=koala-harmony  query=HarmonyOS
+POST /bots/{id}/skills/import  {"provider":"koala-harmony","id":"harmonyos-pc-work"}
+```
+
+已分配给：鸿蒙工程师 · 江砚舟、白鹿、陈砚秋、沈砚舟、像素城主、陈砚唐。
+
+更新技能：改完 `SKILL.md` 或 references，提交推送后重新导入一次，会覆盖该 bot 里的副本。
 
 ## 维护规则
 
