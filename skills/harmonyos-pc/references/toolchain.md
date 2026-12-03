@@ -48,7 +48,9 @@ export PATH="$HOME/.harmonybrew/bin:$PATH"
 rustc --version
 ```
 
-本机实测 `rustc 1.100.1`，自带 `aarch64-unknown-linux-ohos` target，无需先安装 rustup。Git 依赖使用 `CARGO_NET_GIT_FETCH_WITH_CLI=true`，编译时用包装后的 SDK clang 链接器给每个新生成的宿主 build script 自签，详见 `pitfalls.md`。
+本机实测 `rustc 1.100.1`，自带 `aarch64-unknown-linux-ohos` target，无需先安装 rustup。Git 依赖使用 `CARGO_NET_GIT_FETCH_WITH_CLI=true`，编译时用包装后的 SDK clang 链接器给每个新生成的宿主 build script 自签，并设置 `OHOS_NDK_HOME` 到 SDK 的 `native` 目录，详见 `pitfalls.md`。
+
+实测 `cargo build --locked --target aarch64-unknown-linux-ohos --release` 输出 `Finished release profile ... target(s) in 13m 34s`，生成 `libcrux_harmony.so`。这只证明 Rust 原生库编译成功，HAP 打包、签名与安装需另行验证。
 
 ## Dart
 

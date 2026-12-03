@@ -133,3 +133,7 @@ cargo fetch --locked --target aarch64-unknown-linux-ohos
 ```sh
 curl -s -m 6 -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:PORT/
 ```
+
+## `hdc install -r` 成功后应用没打开 / 功能没验证
+
+`install -r` 只负责覆盖安装，不负责启动，也不证明功能正确。用 `aa start -b <bundle> -a <ability>` 启动，再检查版本、进程与实际功能，见 `hap-build-install.md`。签名不匹配可能需要卸载，卸载会丢应用数据与登录状态；不要拿正在使用的应用试错。

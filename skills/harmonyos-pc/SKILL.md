@@ -14,7 +14,7 @@ description: 在鸿蒙电脑（HarmonyOS PC / 2in1，HongMeng Kernel + musl + To
 2. **执行位和 ELF 签名都要检查。** 下载、解压、复制出来的可执行文件先 `chmod 755`；新编译的 ELF 或 npm `.node` 模块即使已有 `x`，也可能因 `.codesign` 报 `Operation not permitted` / `Permission denied`。先移除旧 `.codesign` 再 `binary-sign-tool -selfSign 1`，实测步骤见 `references/pitfalls.md`。
 3. **`/tmp` 不能执行 ELF。** 那个分区是 `nosuid`，二进制一律 `Operation not permitted`（shell 脚本反而能跑）。可执行文件放在家目录下。
 
-细节见 [references/toolchain.md](references/toolchain.md)（装什么、怎么装）和 [references/pitfalls.md](references/pitfalls.md)（报错对照表）。
+细节见 [references/toolchain.md](references/toolchain.md)（装什么、怎么装）、[references/pitfalls.md](references/pitfalls.md)（报错对照表）和 [references/hap-build-install.md](references/hap-build-install.md)（HAP 构建、签名、安装、启动验收）。
 
 ## 开工前先探一次环境
 
@@ -71,6 +71,12 @@ setsid nohup <server> > ~/tmp/serve.log 2>&1 &
 curl -s -m 6 -o /dev/null -w "http=%{http_code}\n" http://127.0.0.1:PORT/
 pkill -f "<process signature>"   # 收尾
 ```
+
+## 本机构建与安装 HAP
+
+纯 ArkTS 测试工程的构建、签名、`hdc install -r`、`aa start` 已在本机实测通过。`install -r` 只覆盖安装，不会启动，也不证明功能；必须查签名产物、版本、启动结果和实际功能。完整环境与命令见 [references/hap-build-install.md](references/hap-build-install.md)。
+
+正在使用的应用不要拿来试覆盖；签名不匹配可能需要卸载，并丢失登录数据。先用独立测试工程。
 
 ## 交付前必须验证
 
