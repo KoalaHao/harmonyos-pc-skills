@@ -52,6 +52,31 @@ rustc --version
 
 实测 `cargo build --locked --target aarch64-unknown-linux-ohos --release` 输出 `Finished release profile ... target(s) in 13m 34s`，生成 `libcrux_harmony.so`。这只证明 Rust 原生库编译成功，HAP 打包、签名与安装需另行验证。
 
+### 纯命令行项目的最小可用链接器配方（已实测）
+
+系统里没有任何 C 编译器，`cargo build` 第一关就报 `linker cc not found`。用 brew 的 musl gcc 可以在约 13 分钟里编完整个仓库（Cepheus 1.0.1 实测通过）：
+
+```sh
+brew install gcc binutils
+mkdir -p ~/.local/bin
+ln -sf ~/.harmonybrew/opt/gcc/bin/aarch64-linux-ohos-gcc ~/.local/bin/cc
+ln -sf ~/.harmonybrew/opt/gcc/bin/aarch64-linux-ohos-g++ ~/.local/bin/c++
+
+export PATH="$HOME/.local/bin:$HOME/.harmonybrew/opt/binutils/bin:$HOME/.harmonybrew/bin:$PATH"
+export LD_LIBRARY_PATH="$HOME/.harmonybrew/opt/binutils/lib:$HOME/.harmonybrew/opt/gcc/lib:$HOME/.harmonybrew/opt/isl/lib:$HOME/.harmonybrew/opt/mpfr/lib:$HOME/.harmonybrew/opt/libmpc/lib"
+export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_OHOS_LINKER="$HOME/.local/bin/cc"
+SDK=/data/service/hnp/hmos-clt.org/hmos-clt_1.0.0/sdk/default/openharmony/native
+export RUSTFLAGS="-L native=$SDK/llvm/lib/aarch64-linux-ohos -L native=$SDK/sysroot/usr/lib/aarch64-linux-ohos"
+cargo build --release
+```
+
+要点：
+
+- `LD_LIBRARY_PATH` 不能省，否则 `as` 报 `libopcodes-*.so` 缺失、`cc` 报 `cannot execute 'as'`。
+- `RUSTFLAGS` 的两个 `-L native` 是给 `-lunwind` / `-lc` 用的：brew gcc 的 `ld` 找不到 Rust 需要的 `libunwind`，只有 SDK 里那两份是 aarch64-ohos 版本。
+- 产物 `target/release/<bin>` 权限是 `640`，必须 `chmod 755` 才能执行。
+- 这条路线产出的 ELF 在本机可直接运行，不必再去 `.codesign` 重签。
+
 ## Dart
 
 用 oh-flutter 发布件的 musl 版 Dart：
